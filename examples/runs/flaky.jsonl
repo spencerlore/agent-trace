@@ -1,0 +1,24 @@
+{"type": "model_start", "id": "m1", "ms": 0}
+{"type": "model_end", "id": "m1", "ms": 3786, "input_tokens": 1800, "cached_tokens": 0, "output_tokens": 374, "stop_reason": "tool"}
+{"type": "tool_start", "id": "t2", "name": "run_sql", "arguments": {"sql": "SELECT order_id, promised, shipped FROM orders WHERE shipped > promised AND week = 48"}, "ms": 3852}
+{"type": "tool_end", "id": "t2", "ms": 5978, "ok": true, "result_bytes": 5400}
+{"type": "model_start", "id": "m3", "ms": 6016}
+{"type": "model_end", "id": "m3", "ms": 10130, "input_tokens": 3564, "cached_tokens": 2927, "output_tokens": 244, "stop_reason": "tool"}
+{"type": "tool_start", "id": "t4", "name": "fetch_rates", "arguments": {"currency": "EUR", "date": "2026-11-27"}, "ms": 10160}
+{"type": "tool_end", "id": "t4", "ms": 44571, "ok": false, "error": "timed out after 30 s", "result_bytes": 0}
+{"type": "tool_start", "id": "t5", "name": "fetch_rates", "arguments": {"currency": "EUR", "date": "2026-11-27"}, "ms": 44848}
+{"type": "tool_end", "id": "t5", "ms": 80389, "ok": false, "error": "timed out after 30 s", "result_bytes": 0}
+{"type": "tool_start", "id": "t6", "name": "fetch_rates", "arguments": {"currency": "EUR", "date": "2026-11-27"}, "ms": 80637}
+{"type": "tool_end", "id": "t6", "ms": 111892, "ok": false, "error": "timed out after 30 s", "result_bytes": 0}
+{"type": "tool_start", "id": "t7", "name": "fetch_rates", "arguments": {"currency": "EUR", "date": "2026-11-27"}, "ms": 126138}
+{"type": "tool_end", "id": "t7", "ms": 127126, "ok": true, "result_bytes": 180}
+{"type": "model_start", "id": "m8", "ms": 127146}
+{"type": "model_end", "id": "m8", "ms": 130052, "input_tokens": 4013, "cached_tokens": 3643, "output_tokens": 233, "stop_reason": "tool"}
+{"type": "tool_start", "id": "t9", "name": "run_sql", "arguments": {"sql": "SELECT * FROM order_lines WHERE week = 48"}, "ms": 130114}
+{"type": "tool_end", "id": "t9", "ms": 134932, "ok": true, "result_bytes": 120000}
+{"type": "model_start", "id": "m10", "ms": 134970}
+{"type": "model_end", "id": "m10", "ms": 139650, "input_tokens": 34286, "cached_tokens": 33895, "output_tokens": 431, "stop_reason": "tool"}
+{"type": "tool_start", "id": "t11", "name": "write_file", "arguments": {"path": "out/late-orders.md"}, "ms": 139678}
+{"type": "tool_end", "id": "t11", "ms": 139850, "ok": true, "result_bytes": 90}
+{"type": "model_start", "id": "m12", "ms": 139879}
+{"type": "model_end", "id": "m12", "ms": 144005, "input_tokens": 34779, "cached_tokens": 34474, "output_tokens": 291, "stop_reason": "final"}
