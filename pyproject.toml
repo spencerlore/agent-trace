@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agent-trace"
+version = "0.1.0"
+description = "Reads the log of an AI agent run and shows where the time and tokens went and where it got stuck."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Spencer Lore" }]
+requires-python = ">=3.11"
+dependencies = []
+
+[project.scripts]
+agent-trace = "agent_trace.__main__:main"
+
+[tool.setuptools]
+packages = ["agent_trace"]
